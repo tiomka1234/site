@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inverter UA 2025 — Енергонезалежність</title>
+    <style>
+        :root { --primary: #007bff; --success: #28a745; --light: #f4f7f6; --dark: #212529; --warning: #ffc107; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--light); color: var(--dark); }
+        header { background: #fff; padding: 25px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .product-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: 0.3s; cursor: pointer; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .product-img { width: 100%; height: 200px; object-fit: cover; background: #eee; }
+        .product-info { padding: 15px; flex-grow: 1; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 5px; font-size: 11px; font-weight: bold; text-transform: uppercase; margin-bottom: 10px; }
+        .hybrid { background: var(--warning); color: #000; }
+        .ups { background: #17a2b8; color: #fff; }
+        .product-title { font-size: 17px; font-weight: bold; margin-bottom: 10px; height: 45px; overflow: hidden; }
+        .product-price { font-size: 22px; font-weight: 800; color: var(--success); margin-bottom: 15px; }
+        .buy-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 16px; }
+        #modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
+        .modal-content { background: #fff; padding: 30px; border-radius: 20px; max-width: 550px; width: 100%; position: relative; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 30px; cursor: pointer; color: #999; }
+        .tech-list { text-align: left; background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0; font-size: 14px; }
+        .tech-list b { color: var(--primary); }
+        .main-btn { width: 100%; padding: 16px; background: var(--success); color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: 700; }
+        footer { background: #222; color: #fff; padding: 40px 20px; text-align: center; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+<div id="shop-view">
+    <header>
+        <h1>⚡ Inverter Market UA 2025</h1>
+        <p>Натисніть на товар, щоб побачити детальні технічні характеристики</p>
+    </header>
+    <div class="container">
+        <div class="product-grid" id="grid"></div>
+    </div>
+</div>
+
+<div id="modal-overlay">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeDesc()">&times;</span>
+        <h2 id="m-title"></h2>
+        <div id="m-badge"></div>
+        <p id="m-desc" style="line-height: 1.5; color: #444; margin-bottom: 10px;"></p>
+        <div class="tech-list" id="m-tech"></div>
+        <h3 id="m-price" style="color: var(--success); font-size: 28px; margin: 15px 0;"></h3>
+        <button class="main-btn" id="m-buy-btn">Оформити замовлення</button>
+    </div>
+</div>
+
+<footer>
+    <p>Зв'язок з техвідділом:</p>
+    <a href="mailto:invertorua@gmail.com" style="color: #007bff; font-weight: bold; text-decoration: none;">invertorua@gmail.com</a>
+    <p style="margin-top:20px; opacity:0.5; font-size: 12px;">© 2025 Inverter UA. Всі ціни актуальні на грудень 2025.</p>
+</footer>
+
+<script>
+const products = [
+    {
+        name: "Victron MultiPlus-II 48/3000",
+        type: "hybrid",
+        price: 64900,
+        desc: "Професійне європейське обладнання. Можливість паралельного підключення до 6 одиниць.",
+        tech: "<b>Потужність:</b> 3000 ВА<br><b>Пікова потужність:</b> 5500 Вт<br><b>Виробник:</b> Нідерланди<br><b>Гарантія:</b> 60 місяців"
+    },
+    {
+        name: "Luxeon UPS-500LU",
+        type: "ups",
+        price: 4600,
+        desc: "Класичний ДБЖ для котлів опалення. Забезпечує тривалу роботу насосів від зовнішнього акумулятора.",
+        tech: "<b>Потужність:</b> 300 Вт<br><b>Струм зарядки:</b> 10 А<br><b>Напруга:</b> 12 В<br><b>Захист:</b> від перевантаження та розряду"
+    }
+];
+
+const grid = document.getElementById('grid');
+products.forEach((p, i)=>{
+    grid.innerHTML += `
+        <div class="product-card" onclick="openDesc(${i})">
+            <img src="images.unsplash.com/${i}" class="product-img">
+            <div class="product-info">
+                <span class="badge ${p.type}">${p.type==='hybrid'?'Гібридний':'ДБЖ / Автономний'}</span>
+                <div class="product-title">${p.name}</div>
+                <div class="product-price">${p.price.toLocaleString()} грн</div>
+                <button class="buy-btn" onclick="event.stopPropagation(); alert('Функція покупки ще не підключена');">Купити</button>
+            </div>
+        </div>`;
+});
+
+function openDesc(idx){
+    const p = products[idx];
+    document.getElementById('m-title').innerText = p.name;
+    document.getElementById('m-desc').innerText = p.desc;
+    document.getElementById('m-tech').innerHTML = p.tech;
+    document.getElementById('m-price').innerText = p.price.toLocaleString() + " грн";
+    document.getElementById('modal-overlay').style.display = 'flex';
+}
+function closeDesc(){ document.getElementById('modal-overlay').style.display='none'; }
+</script>
+
+</body>
+</html>
